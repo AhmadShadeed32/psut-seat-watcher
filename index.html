@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSUT Seat Watcher</title>
+<style>
+  :root { --navy:#1F2A5A; --teal:#0F8B8D; --amber:#E8A33D; --light:#F2F5F9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; color:#1d2433; background:var(--light); }
+  header { background:var(--navy); color:#fff; padding:40px 20px 34px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:30px; }
+  header p { margin:0; opacity:.85; }
+  main { max-width:720px; margin:-22px auto 40px; padding:0 16px; }
+  .card { background:#fff; border-radius:14px; padding:22px 24px; margin-bottom:16px; box-shadow:0 2px 10px rgba(31,42,90,.08); }
+  .card h2 { margin:0 0 12px; font-size:19px; color:var(--navy); }
+  .btn { display:inline-block; background:var(--amber); color:var(--navy); font-weight:800; font-size:17px;
+         padding:12px 22px; border-radius:10px; text-decoration:none; cursor:grab; border:2px dashed var(--navy); }
+  ol { padding-left:22px; margin:0; } li { margin:7px 0; }
+  .step-n { color:var(--teal); font-weight:700; }
+  code { background:var(--light); padding:2px 6px; border-radius:5px; }
+  .warn { border-left:4px solid var(--amber); }
+  footer { text-align:center; font-size:13px; color:#6b7280; padding-bottom:30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PSUT Seat Watcher</h1>
+  <p>Course full? Enter the course number and section. It keeps checking and grabs the seat the moment someone drops.</p>
+</header>
+<main>
+  <div class="card" style="text-align:center">
+    <h2>1. Drag this button to your bookmarks bar</h2>
+    <a class="btn" href="javascript:(function%20()%20%7B%0Aif%20(window.__psutWatcher)%20%7B%20alert('PSUT%20Seat%20Watcher%20is%20already%20running%20in%20this%20tab.')%3B%20return%3B%20%7D%0Aif%20(!%2FStudentRegistration%5C.aspx%2Fi.test(location.href))%20%7B%0Aalert('Open%20the%20PSUT%20Registration%20page%20first%20(portal.psut.edu.jo%20%E2%86%92%20Registration)%2C%20sign%20in%2C%20then%20click%20this%20bookmark%20again.')%3B%0Areturn%3B%0A%7D%0Avar%20course%20%3D%20(prompt('Course%20number%20(e.g.%2012348)%3A')%20%7C%7C%20'').trim()%3B%0Aif%20(!%2F%5E%5Cd%7B4%2C6%7D%24%2F.test(course))%20%7B%20if%20(course)%20alert('That%20does%20not%20look%20like%20a%20course%20number.')%3B%20return%3B%20%7D%0Avar%20section%20%3D%20(prompt('Section%20number%20(e.g.%202)%3A')%20%7C%7C%20'').trim()%3B%0Aif%20(!%2F%5E%5Cd%7B1%2C2%7D%24%2F.test(section))%20%7B%20if%20(section)%20alert('That%20does%20not%20look%20like%20a%20section%20number.')%3B%20return%3B%20%7D%0Avar%20secs%20%3D%20parseFloat(prompt('Check%20every%20how%20many%20seconds%3F%20(minimum%203)'%2C%20'3'))%20%7C%7C%203%3B%0Avar%20DELAY%20%3D%20Math.max(3%2C%20secs)%20*%201000%3B%0Avar%20URL0%20%3D%20location.href.split('%23')%5B0%5D%3B%0Avar%20W%20%3D%20window.__psutWatcher%20%3D%20%7B%20course%3A%20course%2C%20section%3A%20section%2C%20checks%3A%200%2C%20done%3A%20false%2C%20stop%3A%20false%20%7D%3B%0Avar%20panel%20%3D%20document.createElement('div')%3B%0Apanel.style.cssText%20%3D%20'position%3Afixed%3Btop%3A12px%3Bright%3A12px%3Bz-index%3A2147483647%3Bwidth%3A340px%3Bbackground%3A%231F2A5A%3Bcolor%3A%23fff%3B'%20%2B%0A'font%3A14px%20system-ui%2Csans-serif%3Bborder-radius%3A10px%3Bbox-shadow%3A0%206px%2024px%20rgba(0%2C0%2C0%2C.35)%3Bpadding%3A14px'%3B%0Apanel.innerHTML%20%3D%0A'%3Cdiv%20style%3D%22font-weight%3A700%3Bfont-size%3A15px%3Bmargin-bottom%3A6px%22%3EPSUT%20Seat%20Watcher%3C%2Fdiv%3E'%20%2B%0A'%3Cdiv%3ECourse%20%3Cb%3E'%20%2B%20course%20%2B%20'%3C%2Fb%3E%2C%20Section%20%3Cb%3E'%20%2B%20section%20%2B%20'%3C%2Fb%3E%3C%2Fdiv%3E'%20%2B%0A'%3Cdiv%20id%3D%22psw-st%22%20style%3D%22margin%3A8px%200%3Bpadding%3A8px%3Bbackground%3A%230F8B8D%3Bborder-radius%3A6px%22%3EStarting%E2%80%A6%3C%2Fdiv%3E'%20%2B%0A'%3Cdiv%20id%3D%22psw-log%22%20style%3D%22font%3A11px%20monospace%3Bmax-height%3A120px%3Boverflow%3Aauto%3Bwhite-space%3Apre-wrap%3Bopacity%3A.85%22%3E%3C%2Fdiv%3E'%20%2B%0A'%3Cbutton%20id%3D%22psw-stop%22%20style%3D%22margin-top%3A8px%3Bbackground%3A%23E8A33D%3Bcolor%3A%231F2A5A%3Bborder%3A0%3Bborder-radius%3A6px%3Bpadding%3A6px%2012px%3Bfont-weight%3A700%3Bcursor%3Apointer%22%3EStop%3C%2Fbutton%3E'%20%2B%0A'%3Cdiv%20style%3D%22font-size%3A11px%3Bopacity%3A.7%3Bmargin-top%3A6px%22%3EKeep%20this%20tab%20open%20and%20the%20computer%20awake.%3C%2Fdiv%3E'%3B%0Adocument.body.appendChild(panel)%3B%0Avar%20st%20%3D%20panel.querySelector('%23psw-st')%2C%20lg%20%3D%20panel.querySelector('%23psw-log')%3B%0Apanel.querySelector('%23psw-stop').onclick%20%3D%20function%20()%20%7B%20W.stop%20%3D%20true%3B%20st.textContent%20%3D%20'Stopped.'%3B%20st.style.background%20%3D%20'%236B7280'%3B%20%7D%3B%0Afunction%20log(m)%20%7B%20lg.textContent%20%3D%20new%20Date().toLocaleTimeString()%20%2B%20'%20%20'%20%2B%20m%20%2B%20'%5Cn'%20%2B%20lg.textContent.slice(0%2C%204000)%3B%20%7D%0Afunction%20sleep(ms)%20%7B%20return%20new%20Promise(function%20(r)%20%7B%20setTimeout(r%2C%20ms)%3B%20%7D)%3B%20%7D%0Avar%20fr%20%3D%20document.createElement('iframe')%3B%0Afr.style.cssText%20%3D%20'position%3Afixed%3Bwidth%3A1px%3Bheight%3A1px%3Bleft%3A-9999px%3Btop%3A0%3Bborder%3A0'%3B%0Afr.src%20%3D%20URL0%3B%0Adocument.body.appendChild(fr)%3B%0Afunction%20postAndWait(fn%2C%20ms)%20%7B%0Ams%20%3D%20ms%20%7C%7C%2030000%3B%0Areturn%20new%20Promise(function%20(res)%20%7B%0Avar%20w%20%3D%20fr.contentWindow%2C%20done%20%3D%20false%2C%20prm%20%3D%20null%2C%20h%20%3D%20null%2C%20oldDoc%20%3D%20fr.contentDocument%3B%0Afunction%20fin(v)%20%7B%20if%20(done)%20return%3B%20done%20%3D%20true%3B%20try%20%7B%20prm.remove_endRequest(h)%3B%20%7D%20catch%20(e)%20%7B%7D%20clearInterval(iv)%3B%20res(v)%3B%20%7D%0Atry%20%7B%20prm%20%3D%20w.Sys.WebForms.PageRequestManager.getInstance()%3B%20h%20%3D%20function%20()%20%7B%20fin('ajax')%3B%20%7D%3B%20prm.add_endRequest(h)%3B%20%7D%20catch%20(e)%20%7B%7D%0Avar%20iv%20%3D%20setInterval(function%20()%20%7B%0Atry%20%7B%20if%20(fr.contentDocument%20!%3D%3D%20oldDoc%20%26%26%20fr.contentDocument.readyState%20%3D%3D%3D%20'complete')%20fin('nav')%3B%20%7D%20catch%20(e)%20%7B%7D%0A%7D%2C%20200)%3B%0AsetTimeout(function%20()%20%7B%20fin('timeout')%3B%20%7D%2C%20ms)%3B%0Atry%20%7B%20fn(w)%3B%20%7D%20catch%20(e)%20%7B%20fin('err')%3B%20%7D%0A%7D)%3B%0A%7D%0Afunction%20cells(row)%20%7B%20return%20Array.prototype.map.call(row.querySelectorAll('td')%2C%20function%20(td)%20%7B%20return%20td.innerText.trim()%3B%20%7D)%3B%20%7D%0Afunction%20isRegistered(doc)%20%7B%0Areturn%20Array.prototype.some.call(doc.querySelectorAll('tr')%2C%20function%20(r)%20%7B%0Avar%20c%20%3D%20cells(r)%3B%0Areturn%20c.length%20%3E%204%20%26%26%20c%5B0%5D%20%3D%3D%3D%20course%20%26%26%20c%5B3%5D%20%3D%3D%3D%20section%20%26%26%20%2FDelete%2F.test(r.innerText)%3B%0A%7D)%3B%0A%7D%0Afunction%20findSection(doc)%20%7B%0Areturn%20Array.prototype.find.call(doc.querySelectorAll('tr')%2C%20function%20(r)%20%7B%0Avar%20c%20%3D%20cells(r)%3B%0Areturn%20c.length%20%3E%3D%2010%20%26%26%20c%5B0%5D%20%3D%3D%3D%20course%20%26%26%20c%5B3%5D%20%3D%3D%3D%20section%20%26%26%20!%2FDelete%2F.test(r.innerText)%3B%0A%7D)%3B%0A%7D%0Afunction%20waitFrame()%20%7B%0Areturn%20new%20Promise(function%20(res)%20%7B%0Avar%20t0%20%3D%20Date.now()%2C%20iv%20%3D%20setInterval(function%20()%20%7B%0Atry%20%7B%0Avar%20d%20%3D%20fr.contentDocument%3B%0Aif%20((d%20%26%26%20d.readyState%20%3D%3D%3D%20'complete'%20%26%26%20d.getElementById('ContentPlaceHolder1_TxtCourseNo'))%20%7C%7C%20Date.now()%20-%20t0%20%3E%2030000)%20%7B%20clearInterval(iv)%3B%20res()%3B%20%7D%0A%7D%20catch%20(e)%20%7B%7D%0A%7D%2C%20300)%3B%0A%7D)%3B%0A%7D%0A(async%20function%20loop()%20%7B%0Aawait%20waitFrame()%3B%0Awhile%20(!W.stop%20%26%26%20!W.done)%20%7B%0Atry%20%7B%0Avar%20d%20%3D%20fr.contentDocument%3B%0Avar%20box%20%3D%20d%20%26%26%20d.getElementById('ContentPlaceHolder1_TxtCourseNo')%3B%0Aif%20(!box)%20%7B%20log('Page%20not%20ready%20(signed%20out%3F).%20Reloading%E2%80%A6')%3B%20fr.src%20%3D%20URL0%3B%20await%20sleep(8000)%3B%20await%20waitFrame()%3B%20continue%3B%20%7D%0Aif%20(isRegistered(d))%20%7B%0AW.done%20%3D%20true%3B%20st.textContent%20%3D%20'%E2%9C%85%20Registered%20'%20%2B%20course%20%2B%20'%20section%20'%20%2B%20section%20%2B%20'!'%3B%20st.style.background%20%3D%20'%232E7D32'%3B%0Adocument.title%20%3D%20'%E2%9C%85%20Registered%20'%20%2B%20course%3B%20log('REGISTERED')%3B%20alert('%E2%9C%85%20Registered%20'%20%2B%20course%20%2B%20'%20section%20'%20%2B%20section%20%2B%20'!')%3B%20break%3B%0A%7D%0Abox.value%20%3D%20course%3B%0Aawait%20postAndWait(function%20(w)%20%7B%20w.__doPostBack('ctl00%24ContentPlaceHolder1%24btnSearch'%2C%20'')%3B%20%7D)%3B%0AW.checks%2B%2B%3B%0Avar%20row%20%3D%20findSection(fr.contentDocument)%3B%0Aif%20(!row)%20%7B%20st.textContent%20%3D%20'Check%20%23'%20%2B%20W.checks%20%2B%20'%3A%20section%20'%20%2B%20section%20%2B%20'%20not%20found'%3B%20%7D%0Aelse%20%7B%0Avar%20c%20%3D%20cells(row)%2C%20cap%20%3D%20%2Bc%5B8%5D%2C%20n%20%3D%20%2Bc%5B9%5D%3B%0Ast.textContent%20%3D%20'Check%20%23'%20%2B%20W.checks%20%2B%20'%3A%20'%20%2B%20n%20%2B%20'%2F'%20%2B%20cap%20%2B%20'%20seats%20taken%20('%20%2B%20new%20Date().toLocaleTimeString()%20%2B%20')'%3B%0Avar%20a%20%3D%20row.querySelector('a%5Bhref*%3D%22AddCourse%22%5D%2C%20a%5Bhref*%3D%22lbtnAdd%22%5D')%20%7C%7C%20Array.prototype.find.call(row.querySelectorAll('a')%2C%20function%20(x)%20%7B%20return%20%2FAdd%2Fi.test(x.innerText)%3B%20%7D)%3B%0Aif%20(n%20%3C%20cap%20%26%26%20a)%20%7B%0Alog('Seat%20open%20('%20%2B%20n%20%2B%20'%2F'%20%2B%20cap%20%2B%20')%2C%20clicking%20Add%20Course')%3B%0Avar%20href%20%3D%20a.getAttribute('href').replace(%2F%5Ejavascript%3A%2F%2C%20'')%3B%0Aawait%20postAndWait(function%20(w)%20%7B%20w.eval(href)%3B%20%7D)%3B%0Avar%20m%20%3D%20(fr.contentDocument.body.innerText.match(%2FError%3A%5B%5E%5Cn%5D*%2F)%20%7C%7C%20%5B''%5D)%5B0%5D%3B%0Alog(m%20%3F%20m%20%3A%20'Add%20clicked%2C%20checking%E2%80%A6')%3B%0Acontinue%3B%0A%7D%0A%7D%0A%7D%20catch%20(e)%20%7B%20log('Error%3A%20'%20%2B%20e.message%20%2B%20'%2C%20retrying')%3B%20try%20%7B%20fr.src%20%3D%20URL0%3B%20%7D%20catch%20(_)%20%7B%7D%20await%20sleep(8000)%3B%20await%20waitFrame()%3B%20%7D%0Aawait%20sleep(DELAY)%3B%0A%7D%0A%7D)()%3B%0A%7D)()%3B" onclick="alert('Don\'t click it here. Drag it to your bookmarks bar, then click it on the PSUT Registration page.');return false;">🎯 PSUT Seat Watcher</a>
+    <p style="font-size:14px;color:#6b7280;margin:12px 0 0">Bookmarks bar hidden? Press <code>Cmd+Shift+B</code> (Mac) or <code>Ctrl+Shift+B</code> (Windows).</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Use it</h2>
+    <ol>
+      <li>Open the <b>PSUT portal</b> on a computer, sign in, and go to <b>Registration</b>.</li>
+      <li>Click the <b>🎯 PSUT Seat Watcher</b> bookmark.</li>
+      <li>Type the <b>course number</b> (e.g. <code>12348</code>) and the <b>section</b> (e.g. <code>2</code>).</li>
+      <li>A panel appears in the corner. It checks the section every few seconds and clicks <b>Add Course</b> as soon as a seat opens.</li>
+      <li>When you see <b>✅ Registered</b>, you're done.</li>
+    </ol>
+  </div>
+
+  <div class="card warn">
+    <h2>Before you start</h2>
+    <ol>
+      <li>Make sure the course <b>fits your schedule</b> and you have <b>room in your credit hours</b>. If there's a clash or you're at your max, the portal will refuse.</li>
+      <li><b>Keep the tab open and the computer awake</b>. On a Mac, run <code>caffeinate -dimsu</code> in Terminal.</li>
+      <li>It only works on a computer browser (Chrome, Safari, Edge). It won't work on a phone.</li>
+      <li>It uses the portal's own Search and Add buttons on your own account, nothing else. Use it at your own risk.</li>
+    </ol>
+  </div>
+</main>
+<footer>Unofficial, not affiliated with PSUT. Made by Ahmad Shadeed.</footer>
+</body>
+</html>
