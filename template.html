@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PSUT Seat Watcher</title>
+<title>Seat Sniper</title>
 <style>
   :root { --navy:#1F2A5A; --teal:#0F8B8D; --amber:#E8A33D; --light:#F2F5F9; }
   * { box-sizing: border-box; }
@@ -25,13 +25,13 @@
 </head>
 <body>
 <header>
-  <h1>PSUT Seat Watcher</h1>
-  <p>Course full? Enter the course number and section. It keeps checking and grabs the seat the moment someone drops.</p>
+  <h1>Seat Sniper</h1>
+  <p>Course full? Enter the course number, and a section if you care which one. It keeps checking and grabs the seat the moment someone drops.</p>
 </header>
 <main>
   <div class="card" style="text-align:center">
     <h2>1. Drag this button to your bookmarks bar</h2>
-    <a class="btn" href="__BOOKMARKLET__" onclick="alert('Don\'t click it here. Drag it to your bookmarks bar, then click it on the PSUT Registration page.');return false;">🎯 PSUT Seat Watcher</a>
+    <a class="btn" href="__BOOKMARKLET__" onclick="alert('Don\'t click it here. Drag it to your bookmarks bar, then click it on the PSUT Registration page.');return false;">🎯 Seat Sniper</a>
     <p style="font-size:14px;color:#6b7280;margin:12px 0 0">Bookmarks bar hidden? Press <code>Cmd+Shift+B</code> (Mac) or <code>Ctrl+Shift+B</code> (Windows).</p>
   </div>
 
@@ -39,9 +39,9 @@
     <h2>2. Use it</h2>
     <ol>
       <li>Open the <b>PSUT portal</b> on a computer, sign in, and go to <b>Registration</b>.</li>
-      <li>Click the <b>🎯 PSUT Seat Watcher</b> bookmark.</li>
-      <li>Type the <b>course number</b> (e.g. <code>12348</code>) and the <b>section</b> (e.g. <code>2</code>).</li>
-      <li>A panel appears in the corner. It checks the section every few seconds and clicks <b>Add Course</b> as soon as a seat opens.</li>
+      <li>Click the <b>🎯 Seat Sniper</b> bookmark.</li>
+      <li>Type the <b>course number</b> (e.g. <code>12348</code>) and the <b>section</b> (e.g. <code>2</code>). <b>Don't care which section? Leave it blank</b> and it takes the first one that opens.</li>
+      <li>A panel appears in the corner. It checks every few seconds and clicks <b>Add Course</b> as soon as a seat opens.</li>
       <li>When you see <b>✅ Registered</b>, you're done.</li>
     </ol>
   </div>
@@ -49,7 +49,7 @@
   <div class="card warn">
     <h2>Before you start</h2>
     <ol>
-      <li>Make sure the course <b>fits your schedule</b> and you have <b>room in your credit hours</b>. If there's a clash or you're at your max, the portal will refuse.</li>
+      <li>Make sure the course <b>fits your schedule</b> (with a blank section, any section could be picked) and you have <b>room in your credit hours</b>. If there's a clash or you're at your max, the portal will refuse.</li>
       <li><b>Keep the tab open and the computer awake</b>. On a Mac, run <code>caffeinate -dimsu</code> in Terminal.</li>
       <li>It only works on a computer browser (Chrome, Safari, Edge). It won't work on a phone.</li>
       <li>It uses the portal's own Search and Add buttons on your own account, nothing else. Use it at your own risk.</li>
